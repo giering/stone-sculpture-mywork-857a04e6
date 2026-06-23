@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Stone Sculpture Collection — My Work</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1a1a1a;color:#e0e0e0;font-family:Georgia,serif;padding:24px}
+h1{text-align:center;font-size:1.9em;margin-bottom:6px;color:#d4b896;letter-spacing:2px}
+.subtitle{text-align:center;color:#888;margin-bottom:18px;font-style:italic;font-size:.9em}
+.tabs{display:flex;gap:0;margin-bottom:0;border-bottom:2px solid #444}
+.tab-btn{padding:10px 28px;background:#222;color:#999;border:1px solid #444;border-bottom:none;
+         cursor:pointer;font-size:1em;font-family:Georgia,serif;letter-spacing:.5px;
+         border-radius:5px 5px 0 0;transition:background .15s,color .15s}
+.tab-btn:hover{background:#2d2d2d;color:#ccc}
+.tab-btn.active{background:#1a1a1a;color:#d4b896;border-color:#555;border-bottom:2px solid #1a1a1a;
+                margin-bottom:-2px}
+.tab-pane{display:none;padding-top:24px}
+.tab-pane.active{display:block}
+.tab-stats{color:#666;font-size:.8em;margin-bottom:24px;text-align:right}
+h2{font-size:1.1em;color:#c8a882;border-bottom:1px solid #444;padding-bottom:7px;
+   margin:36px 0 12px;letter-spacing:1px}
+h3{font-size:.9em;color:#aaa;margin:22px 0 8px;padding-left:5px;border-left:3px solid #555}
+.cnt{color:#666;font-weight:normal}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:#252525;border-radius:5px;overflow:hidden;cursor:pointer;
+      border:1px solid #333;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-3px);border-color:#c8a882}
+.card img{width:100%;height:200px;object-fit:cover;display:block;background:#111}
+.card-info{padding:7px 9px}
+.card-name{font-size:.74em;color:#aaa;word-break:break-all;white-space:nowrap;
+           overflow:hidden;text-overflow:ellipsis}
+.card-meta{font-size:.68em;color:#666;margin-top:2px}
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.93);
+          z-index:100;align-items:center;justify-content:center;flex-direction:column}
+#lightbox.open{display:flex}
+#lightbox img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:4px}
+#lightbox-caption{color:#aaa;margin-top:10px;font-size:.88em;max-width:80vw;text-align:center;
+                  word-break:break-all}
+#lightbox-close{position:fixed;top:16px;right:24px;font-size:2em;color:#ccc;cursor:pointer;
+                line-height:1;z-index:101}
+#lightbox-close:hover{color:#fff}
+
+/* layout */
+body{padding:14px 14px 14px 14px !important}
+.layout{display:flex;gap:0;align-items:flex-start;margin-top:14px}
+.main{flex:1;min-width:0;padding-left:16px}
+
+/* sidebar */
+.sidebar{
+  width:196px;min-width:160px;flex-shrink:0;
+  position:sticky;top:14px;max-height:calc(100vh - 28px);
+  overflow-y:auto;background:#1c1c1c;border:1px solid #2c2c2c;
+  border-radius:5px;padding:4px 0;
+  scrollbar-width:thin;scrollbar-color:#3a3a3a #1c1c1c
+}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:#3a3a3a;border-radius:2px}
+.sb-tab-lbl{
+  font-size:.72em;font-weight:bold;color:#d4b896;letter-spacing:.5px;
+  text-transform:uppercase;padding:7px 10px 5px;cursor:pointer;
+  display:flex;align-items:center;gap:4px;
+  border-bottom:1px solid #252525;user-select:none
+}
+.sb-tab-lbl:hover{color:#e8d0b0}
+.sb-tab-lbl.inactive{color:#424242}
+.sb-tab-lbl .ta{font-size:.75em;transition:transform .15s;display:inline-block}
+.sb-tab-lbl.col .ta{transform:rotate(-90deg)}
+.sb-tab-body.hidden{display:none}
+.sb-g-lbl{
+  font-size:.7em;color:#a08060;padding:5px 10px 3px 10px;cursor:pointer;
+  display:flex;align-items:center;gap:3px;user-select:none
+}
+.sb-g-lbl:hover{color:#c8a882}
+.sb-g-lbl .ga{font-size:.65em;transition:transform .15s;display:inline-block}
+.sb-g-lbl.col .ga{transform:rotate(-90deg)}
+.sb-g-body.hidden{display:none}
+.sb-lnk{
+  font-size:.68em;color:#6a6a6a;padding:3px 8px 3px 20px;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;
+  border-left:2px solid transparent;transition:color .1s,border-color .1s
+}
+.sb-lnk:hover{color:#bbb;border-left-color:#555}
+.sb-lnk.active{color:#d4b896;border-left-color:#d4b896;background:rgba(212,184,150,.05)}
+.sb-lnk .sc{color:#404040;font-size:.9em}
+</style></head>
+<body>
+<h1>Stone Sculpture Collection</h1>
+<p class="subtitle">giering_stone_sculpture · 307 images · personal work</p>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<div class="sb-tab-lbl" id="sbt-mine" onclick="sbTab('mine')">
+  <span class="ta">&#9660;</span>My Work (307)
+</div>
+<div class="sb-tab-body" id="sbtb-mine">
+  <div class="sb-g-lbl" onclick="sbGrp(this)"><span class="ga">&#9660;</span>Instagram Posts</div>
+  <div class="sb-g-body">
+    <div class="sb-lnk" onclick="goTo('sec-2','mine')">Active posts <span class="sc">109</span></div>
+    <div class="sb-lnk" onclick="goTo('sec-3','mine')">Archived posts <span class="sc">16</span></div>
+  </div>
+  <div class="sb-g-lbl" onclick="sbGrp(this)"><span class="ga">&#9660;</span>Project Series</div>
+  <div class="sb-g-body">
+    <div class="sb-lnk" onclick="goTo('sec-5','mine')">Vibration <span class="sc">58</span></div>
+    <div class="sb-lnk" onclick="goTo('sec-6','mine')">Small of the Back <span class="sc">54</span></div>
+    <div class="sb-lnk" onclick="goTo('sec-7','mine')">Pear <span class="sc">19</span></div>
+    <div class="sb-lnk" onclick="goTo('sec-8','mine')">Pear On The Mend <span class="sc">8</span></div>
+    <div class="sb-lnk" onclick="goTo('sec-9','mine')">Slate Bird <span class="sc">7</span></div>
+    <div class="sb-lnk" onclick="goTo('sec-10','mine')">ZoeSlate <span class="sc">11</span></div>
+    <div class="sb-lnk" onclick="goTo('sec-11','mine')">Owl <span class="sc">15</span></div>
+    <div class="sb-lnk" onclick="goTo('sec-12','mine')">Portfolio Images <span class="sc">11</span></div>
+  </div>
+</div>
+
+<div style="border-top:1px solid #232323;margin:4px 0"></div>
+
+
+</nav>
+<div class="main">
+<div id="tab-mine" class="tab-pane active"><div class="tab-stats">307 images</div>
+<h2 id="sec-1">Instagram Posts</h2>
+<h3 id="sec-2">Active posts <span class="cnt">(109)</span></h3>
+<div class="grid">
+<div class="card" onclick="open_lb(this)"><img src="thumbs/1d33d1b77b421152.jpg" data-orig="orig/1d33d1b77b421152.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">118612281_1017276935387487_4014218557686534132_n_18134608906129517.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/1ba7f6652475aac5.jpg" data-orig="orig/1ba7f6652475aac5.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">118713067_685159829020072_7954901218042582549_n_17885616565681556.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/af961a9db2650c2e.jpg" data-orig="orig/af961a9db2650c2e.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">118737434_321344248944771_981800467900085808_n_17863902341065953.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/9ab0c0f57c6a7a07.jpg" data-orig="orig/9ab0c0f57c6a7a07.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">118765627_171422171211527_190725844212810228_n_18134044285104010.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/be28d132b81b0940.jpg" data-orig="orig/be28d132b81b0940.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">118771317_320956358961957_5595569103260767989_n_17897992540559549.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/87dcef64cd36bd76.jpg" data-orig="orig/87dcef64cd36bd76.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">118772129_1203400276704136_5186232341335093394_n_17887047706682847.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/2f41f87f4a030182.jpg" data-orig="orig/2f41f87f4a030182.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">118777216_200622344750994_3046132118409353792_n_18124165927138438.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/310fc87a83a4c5a3.jpg" data-orig="orig/310fc87a83a4c5a3.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">118817081_1644905482344896_369813177391932052_n_17898153415561432.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/c4bd5fc5f0d74465.jpg" data-orig="orig/c4bd5fc5f0d74465.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">118878824_339656577178159_5975739357904993221_n_17956031629355727.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/7d68af9608c6bd2b.jpg" data-orig="orig/7d68af9608c6bd2b.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">118883402_322976125425112_8609942455416790089_n_17870392018943729.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/5e815a5d6629a47e.jpg" data-orig="orig/5e815a5d6629a47e.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">118930611_315747776182393_2647514608685565333_n_17852617559240873.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/5e07a55e87044247.jpg" data-orig="orig/5e07a55e87044247.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">118957556_632241587429429_3540502990836197357_n_17849147720293734.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/5f9ea0f934601ce5.jpg" data-orig="orig/5f9ea0f934601ce5.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">118984999_352623225867718_5655380372081283803_n_17889243112655255.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/3de41bb39fba2a61.jpg" data-orig="orig/3de41bb39fba2a61.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">119089696_110654007347391_8251981694464124948_n_17858345063125029.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/92a87290f55921fa.jpg" data-orig="orig/92a87290f55921fa.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">119111081_758902811629117_2668636304732035251_n_17929001419422945.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/c46a47da7ec9daa7.jpg" data-orig="orig/c46a47da7ec9daa7.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">119132254_810096466462119_6065878104139292853_n_18159865552052332.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/d4513366958976f9.jpg" data-orig="orig/d4513366958976f9.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">119169766_174049390880151_2684293286128077055_n_17871646276939256.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/56e92e0475db882c.jpg" data-orig="orig/56e92e0475db882c.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">119595077_983526575448425_100385585528814641_n_17916832942467367.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/22b8daccbf77fa33.jpg" data-orig="orig/22b8daccbf77fa33.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">119600299_269074381098564_4115678513968500050_n_18123820858139432.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/54055e524b1cea4d.jpg" data-orig="orig/54055e524b1cea4d.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">119606148_2129044157240119_4547050518532919209_n_17844429902348027.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/17908aa4015a3530.jpg" data-orig="orig/17908aa4015a3530.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">119700853_240224824102592_56860984223699471_n_17888788777674865.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/3aa608d0d83df0ad.jpg" data-orig="orig/3aa608d0d83df0ad.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">119704331_355830198944858_8055322058145284540_n_17849926415304961.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/7b087000183ec72a.jpg" data-orig="orig/7b087000183ec72a.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">120117557_4038751762821330_7042688229335345762_n_17870061418995874.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/4adcd07531d439ef.jpg" data-orig="orig/4adcd07531d439ef.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">120130031_328449328258756_8164777526302199821_n_17845217936354199.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/212e5967df1fb250.jpg" data-orig="orig/212e5967df1fb250.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">120176126_1606721496167651_1539691956045805044_n_17883930856767623.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/4c54f4bd31c75a7c.jpg" data-orig="orig/4c54f4bd31c75a7c.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">120218045_392318862158436_7373977531094097094_n_17975365147322019.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/8c31ebb3f93b4840.jpg" data-orig="orig/8c31ebb3f93b4840.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">120240775_329477374810150_6949810965968513404_n_17872631884907431.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/ef11226215c70263.jpg" data-orig="orig/ef11226215c70263.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">120261313_1512263765641994_4078358572778187982_n_18156072607070666.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/93126084b0f56194.jpg" data-orig="orig/93126084b0f56194.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">120288448_1072865643149576_6111863522810464345_n_17862403829099091.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/8b5612f76d92b9bb.jpg" data-orig="orig/8b5612f76d92b9bb.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">120293603_814458562691680_8006810592889892715_n_17860049630169389.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/c509aa5bf51e6fa8.jpg" data-orig="orig/c509aa5bf51e6fa8.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">120373027_211004240374482_6569503700209593707_n_17962963807344372.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/a48f4b4bf079e6f2.jpg" data-orig="orig/a48f4b4bf079e6f2.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">121008887_358703072210924_927848878779794004_n_17854980680302207.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/f130b733a067e211.jpg" data-orig="orig/f130b733a067e211.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">121039076_334666414623139_501807016032575205_n_17870940037973051.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/015556868bbc45aa.jpg" data-orig="orig/015556868bbc45aa.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">121086579_968021160608666_270877890449786609_n_17875459135932248.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/f7f8ef3b9e5bfec4.jpg" data-orig="orig/f7f8ef3b9e5bfec4.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">122154864_414526593281007_2891150212803945795_n_17857506170251509.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/8b4a755883c91f75.jpg" data-orig="orig/8b4a755883c91f75.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">122181462_642857503054903_4961873440036854021_n_17856526406301049.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/83e3109ea2985cf5.jpg" data-orig="orig/83e3109ea2985cf5.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">122304483_654339035075680_8339323347577583266_n_17891513398711620.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/ee570b7adfcf9d33.jpg" data-orig="orig/ee570b7adfcf9d33.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">122449436_478697083020970_8184531332082811001_n_17880036550887582.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/aba5f8015a8dd3c6.jpg" data-orig="orig/aba5f8015a8dd3c6.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">125077501_3415003718594711_1167408055008387857_n_17903273812588036.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/9362ae4936dec225.jpg" data-orig="orig/9362ae4936dec225.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">125109071_192143805717399_4263305010609378550_n_17918095363492436.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/aebc8c4f982f6b82.jpg" data-orig="orig/aebc8c4f982f6b82.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">125294943_404353210702389_3666414028789586894_n_17862712982170908.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/c3de72b0d0d29b4f.jpg" data-orig="orig/c3de72b0d0d29b4f.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">125298036_664127631140683_5192402958430466063_n_17887433911793968.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/065d0dc33a962472.jpg" data-orig="orig/065d0dc33a962472.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">125383895_383864786197364_6371996762318703267_n_18140883841112362.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/cf2f4ca5924e0e4e.jpg" data-orig="orig/cf2f4ca5924e0e4e.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">125430665_202160637987140_8221403041910733866_n_17925492073457329.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/01a6b5164bcd2447.jpg" data-orig="orig/01a6b5164bcd2447.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">146251946_4174531439318424_7988231548705937762_n_17846343761518692.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/50feb1f75e94ff88.jpg" data-orig="orig/50feb1f75e94ff88.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">156909761_1144741489302899_6144614866704763494_n_17848007261513697.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/db1543c9d86fda42.jpg" data-orig="orig/db1543c9d86fda42.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">167617887_2940179996246404_927184927885859886_n_17967800458377083.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/7e915fd13c62a5fe.jpg" data-orig="orig/7e915fd13c62a5fe.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">167711435_132814735461907_5319004163135669280_n_17879519138281219.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/884e28942f0e2854.jpg" data-orig="orig/884e28942f0e2854.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">175498504_133752425334918_2213940162943566700_n_18179347900096866.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/e0d645eecbef9b38.jpg" data-orig="orig/e0d645eecbef9b38.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">175571944_286789779640247_7533840444669236104_n_17866500413397003.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/f478db2e204b4be5.jpg" data-orig="orig/f478db2e204b4be5.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">175617750_3837635066357223_2215147294268663472_n_18220399294000700.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/11fbe8d810ca9824.jpg" data-orig="orig/11fbe8d810ca9824.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">175798840_897345561065376_2615225368257316362_n_17979824026365705.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/3ca4678df69c5191.jpg" data-orig="orig/3ca4678df69c5191.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">175850708_475426493507564_8025139083705433645_n_18222101047034315.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/096dd024800f5bce.jpg" data-orig="orig/096dd024800f5bce.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">176115149_155344739846721_236671085927384963_n_17952977914437159.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/3e30ee19f2fa482a.jpg" data-orig="orig/3e30ee19f2fa482a.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">184147298_488472605933774_1068415400144372536_n_17857573613531484.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/53a354f8217818e4.jpg" data-orig="orig/53a354f8217818e4.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">185426942_482963559787001_3914723019784123301_n_17885473658124180.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/f780eeffb920bdbb.jpg" data-orig="orig/f780eeffb920bdbb.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">209105882_1072263006636682_6739150750830217070_n_17921372614734549.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/90060eaa3fc01b56.jpg" data-orig="orig/90060eaa3fc01b56.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">209570433_3701840376588780_9160375270891534_n_18176154793136481.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/91f1ff20643fff68.jpg" data-orig="orig/91f1ff20643fff68.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">209606015_302839184908007_6814440209309393366_n_17900263795998809.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/8ccc217a766e763e.jpg" data-orig="orig/8ccc217a766e763e.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">209762588_164653232317767_7857040243513940600_n_18238533097030313.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/d59309e0b02802b1.jpg" data-orig="orig/d59309e0b02802b1.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">209943950_524350655383141_8978128786997594265_n_17861265002557528.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/dd9ae2c1ac7a34aa.jpg" data-orig="orig/dd9ae2c1ac7a34aa.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">236480216_531941854745509_8478352866231976273_n_17876312036478344.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/92a9f25f702a7769.jpg" data-orig="orig/92a9f25f702a7769.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">236615903_1235828410189184_3838658054959795087_n_17889156524276498.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/ddbd10a2c3196fbe.jpg" data-orig="orig/ddbd10a2c3196fbe.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">236776156_895952677666618_2511076271498257702_n_17955015229484977.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/cb6fce51282cb334.jpg" data-orig="orig/cb6fce51282cb334.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">242987633_591135848747214_8891374937101245385_n_17938393138616637.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/59eba2f705baaed4.jpg" data-orig="orig/59eba2f705baaed4.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">271271409_1326651861186117_8956307311048463745_n_17925581482923634.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/25a98149ae8be879.jpg" data-orig="orig/25a98149ae8be879.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">271289530_454086632882009_1016131261071026296_n_17997398707404015.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/6707af47c28d7546.jpg" data-orig="orig/6707af47c28d7546.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">271292252_981286706126280_6150232331635158950_n_17868172331640942.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/85b598dcffe06572.jpg" data-orig="orig/85b598dcffe06572.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">271361401_474987543973979_4777385162347695317_n_17940079909794947.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/be48977422d4b290.jpg" data-orig="orig/be48977422d4b290.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">271415004_1790511064476227_1740070992555776555_n_17938217959837505.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/1041e6f4d5bab348.jpg" data-orig="orig/1041e6f4d5bab348.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">278682239_713438683183855_6298113207860882555_n_17902363868540919.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/d173b6302e3510f3.jpg" data-orig="orig/d173b6302e3510f3.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">278795745_138993522024856_4791337031495551120_n_17941723900871043.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/15d6a5f955ffdd99.jpg" data-orig="orig/15d6a5f955ffdd99.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">278798673_712252919824734_3360246950931360915_n_17842831616770873.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/91de2f32066c3c93.jpg" data-orig="orig/91de2f32066c3c93.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">278834354_1673741202964536_1851218247708015212_n_17910991955350241.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/5e66c01915f98ef4.jpg" data-orig="orig/5e66c01915f98ef4.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">279932254_710611037024051_351504402921408873_n_17931007781236650.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/ca403d4c52ca5707.jpg" data-orig="orig/ca403d4c52ca5707.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">279933229_1119270148804914_9001202476341077715_n_17884999940643612.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/f1d4c644fc9323bc.jpg" data-orig="orig/f1d4c644fc9323bc.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">279965614_497890838727976_5595022980758270223_n_17893164848539974.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/11d1e5f2973b2170.jpg" data-orig="orig/11d1e5f2973b2170.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">280283644_1145499539578020_6345149697859916697_n_17965820302617430.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/4cdf2c2fbb738b13.jpg" data-orig="orig/4cdf2c2fbb738b13.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">293252068_545082473966150_2569236459182282035_n_17972836888624836.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/85240707b75240e4.jpg" data-orig="orig/85240707b75240e4.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">293274486_1050977458872586_8761178551672867849_n_18309333868029860.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/cd5309ee226d7685.jpg" data-orig="orig/cd5309ee226d7685.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">293282502_5270933259642632_6131266304603204715_n_17854732472785222.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/418e5707ebde3d35.webp" data-orig="orig/418e5707ebde3d35.webp" loading="lazy" alt=""><div class="card-info"><div class="card-name">312386647_188363640394787_2743501919163924995_n_18018557962450327.webp</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/86929cf7288ac470.webp" data-orig="orig/86929cf7288ac470.webp" loading="lazy" alt=""><div class="card-info"><div class="card-name">312552188_525857752309670_2114512055506911706_n_18330204295028745.webp</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/ddb12f19e0abb49f.webp" data-orig="orig/ddb12f19e0abb49f.webp" loading="lazy" alt=""><div class="card-info"><div class="card-name">312923518_533311061958479_7006536878429221004_n_18031469707407087.webp</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/2c2f34ea2779fbfb.webp" data-orig="orig/2c2f34ea2779fbfb.webp" loading="lazy" alt=""><div class="card-info"><div class="card-name">313288058_818222079384064_5220612138631500872_n_17977733215765646.webp</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/6bba2cb21d3cda97.jpg" data-orig="orig/6bba2cb21d3cda97.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">313852919_860826754946286_8351278683422252835_n_17940750044312880.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/b678ee961f692fcd.jpg" data-orig="orig/b678ee961f692fcd.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">314410479_202227032170996_3711815544828284609_n_17915566610538412.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/41b271facec373c9.jpg" data-orig="orig/41b271facec373c9.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">314450603_439065181716789_8435857348759336152_n_17969666581815949.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/5c892de55f112814.jpg" data-orig="orig/5c892de55f112814.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">314544328_570356051440604_2656183504220936794_n_18007721062494498.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/2d867328dfe4537c.jpg" data-orig="orig/2d867328dfe4537c.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">314731309_853707562711532_3353304943206591025_n_17994886174564449.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/8052bfb52f4b3e3f.jpg" data-orig="orig/8052bfb52f4b3e3f.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">315003611_687759502531309_7310394208340910327_n_17972942302880567.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/f14220908d1d80d1.webp" data-orig="orig/f14220908d1d80d1.webp" loading="lazy" alt=""><div class="card-info"><div class="card-name">361927030_195891063196077_6701285535626498561_n_17962427834441686.webp</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/831f2d845b36f04b.jpg" data-orig="orig/831f2d845b36f04b.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">419033023_749678730418006_8473367465862372004_n_17854743939100588.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/8da32769307ec7f4.webp" data-orig="orig/8da32769307ec7f4.webp" loading="lazy" alt=""><div class="card-info"><div class="card-name">432579330_282986511489240_5067665645572780909_n_18298303972158267.webp</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/31a0f74136a07716.webp" data-orig="orig/31a0f74136a07716.webp" loading="lazy" alt=""><div class="card-info"><div class="card-name">432593037_419897533843081_626449318318653169_n_18011917418263522.webp</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/11edea143377423d.webp" data-orig="orig/11edea143377423d.webp" loading="lazy" alt=""><div class="card-info"><div class="card-name">439467777_1131710241286794_1816589076376285690_n_18019385420470626.webp</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/acaa27a423db9a4f.webp" data-orig="orig/acaa27a423db9a4f.webp" loading="lazy" alt=""><div class="card-info"><div class="card-name">439488346_1582544512530044_4308253301361888200_n_17887530900014838.webp</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/35daa25c030e9e90.webp" data-orig="orig/35daa25c030e9e90.webp" loading="lazy" alt=""><div class="card-info"><div class="card-name">439515253_1107566163851675_6512684024903164976_n_18316052056181483.webp</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/fe2b0b5fb24346be.webp" data-orig="orig/fe2b0b5fb24346be.webp" loading="lazy" alt=""><div class="card-info"><div class="card-name">439545153_380934171072685_5662056762061545593_n_18093694579418772.webp</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/384bee6fb287903e.jpg" data-orig="orig/384bee6fb287903e.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">448262754_1378660256161868_4967556270403648785_n_18028082981483902.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/d22910543ab30d48.jpg" data-orig="orig/d22910543ab30d48.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">448308179_490630286824339_2456753911613358881_n_17891096016032105.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/220a8173c93847b3.jpg" data-orig="orig/220a8173c93847b3.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">448329020_805012654926825_1000911813104403762_n_18291252898163669.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/eb824fcd2272a14d.jpg" data-orig="orig/eb824fcd2272a14d.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">448329104_883262793815948_5045367951852803768_n_18005834975547434.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/6793d40c5ee5e72a.jpg" data-orig="orig/6793d40c5ee5e72a.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">448331481_1011686597181696_6701529261868486656_n_18031174820018336.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/539cba2355e31226.jpg" data-orig="orig/539cba2355e31226.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">448352452_456712240304948_5177398110251977973_n_18105185098400320.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/03dda931d4bfc6d5.jpg" data-orig="orig/03dda931d4bfc6d5.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">448439110_2495000217360726_6238988809929998012_n_18138352750330134.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/ca0cf6103a632ccb.jpg" data-orig="orig/ca0cf6103a632ccb.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">448444250_7914072861948365_8819775846303460765_n_18034121711001485.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/fb89697c0350db92.jpg" data-orig="orig/fb89697c0350db92.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">448444610_334251279720174_3667188305526517816_n_18315952609147048.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/d08ff4f1610ac63b.webp" data-orig="orig/d08ff4f1610ac63b.webp" loading="lazy" alt=""><div class="card-info"><div class="card-name">455057372_419862627152150_8187863825253934313_n_17875742922075565.webp</div><div class="card-meta"></div></div></div>
+</div>
+<h3 id="sec-3">Archived posts <span class="cnt">(15)</span></h3>
+<div class="grid">
+<div class="card" onclick="open_lb(this)"><img src="thumbs/6a3bdb6add914e81.jpg" data-orig="orig/6a3bdb6add914e81.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">118764444_161653295537586_4962759950255033285_n_18159002710053885.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/0095c2ec2f914f45.jpg" data-orig="orig/0095c2ec2f914f45.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">118793600_173878977551476_8083106990728440807_n_18100860364173973.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/4ce948d7cae905b5.jpg" data-orig="orig/4ce948d7cae905b5.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">118865418_330979714991951_3270125837159415541_n_17860352861080977.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/1519009e12b59142.jpg" data-orig="orig/1519009e12b59142.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">118971307_1195287977506315_5416524722055451596_n_17973267484321943.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/da1276d656a62965.jpg" data-orig="orig/da1276d656a62965.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">119287785_268147677485296_8400968151120089827_n_17878191529819897.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/87992af3a2b36dad.jpg" data-orig="orig/87992af3a2b36dad.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">119785918_669899010601877_2894126675368490828_n_18045701902271547.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/27e6431c34c5e272.jpg" data-orig="orig/27e6431c34c5e272.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">119882121_2976377669351574_5536411951937546883_n_17978198143313505.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/77910f640b3dfa11.jpg" data-orig="orig/77910f640b3dfa11.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">119883851_188321332704219_7283914771881475061_n_17879327809802600.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/60b9c5d6fa9db2c5.jpg" data-orig="orig/60b9c5d6fa9db2c5.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">119933521_676138033260242_3834690318868280403_n_17942767789380812.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/3dd102c73328daab.jpg" data-orig="orig/3dd102c73328daab.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">119992055_3314636981938578_366307529169892081_n_17856200912187760.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/4b6ab0cd82e20fbe.jpg" data-orig="orig/4b6ab0cd82e20fbe.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">120202402_956400171530170_5805687001147412169_n_17885076058739798.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/7c7dcf30db492676.jpg" data-orig="orig/7c7dcf30db492676.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">122101341_202676931270132_2171641891335361172_n_17891881408685549.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/5558aff2810442f1.jpg" data-orig="orig/5558aff2810442f1.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">122176243_395277978271543_7396165939924168900_n_17959476868360218.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/29313c6d7cc14b01.jpg" data-orig="orig/29313c6d7cc14b01.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">162097909_1093759384439802_6757539082296916445_n_17972347423361319.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/145446bed232b743.jpg" data-orig="orig/145446bed232b743.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">164337268_907883499944966_5773200897595094969_n_18064042528274139.jpg</div><div class="card-meta"></div></div></div>
+</div>
+<h2 id="sec-4">Project Series</h2>
+<h3 id="sec-5">Vibration <span class="cnt">(58)</span></h3>
+<div class="grid">
+<div class="card" onclick="open_lb(this)"><img src="thumbs/4a36c232fcea4bc4.jpg" data-orig="orig/4a36c232fcea4bc4.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1363.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/b6844c90b2c12e4d.jpg" data-orig="orig/b6844c90b2c12e4d.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1364.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/ae50a578ab72eab1.jpg" data-orig="orig/ae50a578ab72eab1.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1365.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/dea79a8da5ac5fd9.jpg" data-orig="orig/dea79a8da5ac5fd9.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1366.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/ef408da43c241764.jpg" data-orig="orig/ef408da43c241764.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1367.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/9318e6b66f6fb501.jpg" data-orig="orig/9318e6b66f6fb501.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1368.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/7794715fac876f12.jpg" data-orig="orig/7794715fac876f12.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1369.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/78009cddf2b229ed.jpg" data-orig="orig/78009cddf2b229ed.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1370.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/fc1108c00afd80a1.jpg" data-orig="orig/fc1108c00afd80a1.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1371.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/7f0341b7b7878fc9.jpg" data-orig="orig/7f0341b7b7878fc9.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1372.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/de55de246f1451ea.jpg" data-orig="orig/de55de246f1451ea.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1373.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/5edab03bc5ba853e.jpg" data-orig="orig/5edab03bc5ba853e.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1374.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/e9c2c244aedb1947.jpg" data-orig="orig/e9c2c244aedb1947.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1375.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/550a7e67cb2d7a79.jpg" data-orig="orig/550a7e67cb2d7a79.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1376.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/3daec16fa5cae6bd.jpg" data-orig="orig/3daec16fa5cae6bd.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1377.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/de529377c7b12cd7.jpg" data-orig="orig/de529377c7b12cd7.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1378.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/6fcf48681aeb062a.jpg" data-orig="orig/6fcf48681aeb062a.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1379.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/fa96eef871e540ae.jpg" data-orig="orig/fa96eef871e540ae.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1380.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/20cf85969529779d.jpg" data-orig="orig/20cf85969529779d.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1381.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/e7c57e8c77318066.jpg" data-orig="orig/e7c57e8c77318066.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1382.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/280c9cae34531974.jpg" data-orig="orig/280c9cae34531974.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1383.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/609af919ddba048c.jpg" data-orig="orig/609af919ddba048c.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1384.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/dab8d6015a7a05f2.jpg" data-orig="orig/dab8d6015a7a05f2.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1385.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/f1c5a6a8309a0e91.jpg" data-orig="orig/f1c5a6a8309a0e91.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1386.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/5a02ce624d89fa79.jpg" data-orig="orig/5a02ce624d89fa79.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1387.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/ce7cfa6e226e938f.jpg" data-orig="orig/ce7cfa6e226e938f.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1388.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/ea822ecfe8dcb7d1.jpg" data-orig="orig/ea822ecfe8dcb7d1.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1389.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/116f402453fecc4d.jpg" data-orig="orig/116f402453fecc4d.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1390.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/3bdaec8b01ba50c4.jpg" data-orig="orig/3bdaec8b01ba50c4.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1391.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/990d39bab0899670.jpg" data-orig="orig/990d39bab0899670.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1392.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/0b0191cb83ee6267.jpg" data-orig="orig/0b0191cb83ee6267.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1393.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/b15c10977cc8b6ab.jpg" data-orig="orig/b15c10977cc8b6ab.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1394.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/006397341c6c1f66.jpg" data-orig="orig/006397341c6c1f66.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1395.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/ae7afb4764dfb4ec.jpg" data-orig="orig/ae7afb4764dfb4ec.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1396.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/5d6bc3d31a22ebfa.jpg" data-orig="orig/5d6bc3d31a22ebfa.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1397.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/32496f19b5d800d8.jpg" data-orig="orig/32496f19b5d800d8.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1398.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/cf027894cd7865a2.jpg" data-orig="orig/cf027894cd7865a2.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1399.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/f3716fdf1c2eda34.jpg" data-orig="orig/f3716fdf1c2eda34.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1400.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/2a36935d288acab1.jpg" data-orig="orig/2a36935d288acab1.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_0976.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/58dc8c7c8be9432c.jpg" data-orig="orig/58dc8c7c8be9432c.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_0978.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/a2f860f1b40ecadd.jpg" data-orig="orig/a2f860f1b40ecadd.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_0996.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/97d781214f2e6a14.jpg" data-orig="orig/97d781214f2e6a14.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1013.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/35b0801755836d0d.jpg" data-orig="orig/35b0801755836d0d.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1044.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/87f6b46af216e718.jpg" data-orig="orig/87f6b46af216e718.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1059.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/3b5575ed9ca9fe93.jpg" data-orig="orig/3b5575ed9ca9fe93.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1080.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/252f2b9838be87db.jpg" data-orig="orig/252f2b9838be87db.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1081.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/f99006f0d9e90b69.jpg" data-orig="orig/f99006f0d9e90b69.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1089.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/f9ff4e8d01a4102c.jpg" data-orig="orig/f9ff4e8d01a4102c.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1111.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/0bb8f6275732cb4c.jpg" data-orig="orig/0bb8f6275732cb4c.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1372.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/192e2f2a0eac7fff.jpg" data-orig="orig/192e2f2a0eac7fff.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1377.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/ff4a0f49a35d65c8.jpg" data-orig="orig/ff4a0f49a35d65c8.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1378.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/25ef8aea40119076.jpg" data-orig="orig/25ef8aea40119076.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1388.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/c824459f10f97049.jpg" data-orig="orig/c824459f10f97049.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">_IMG_1392.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/1b963a4aa8c40a3a.jpg" data-orig="orig/1b963a4aa8c40a3a.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">_IMG_1372.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/f97ca17002a73773.jpg" data-orig="orig/f97ca17002a73773.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">_IMG_1377.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/c405345d940ce0a8.jpg" data-orig="orig/c405345d940ce0a8.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">_IMG_1378.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/5d741b4907d8109e.jpg" data-orig="orig/5d741b4907d8109e.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">_IMG_1379.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/a8a3715a22b36b6d.jpg" data-orig="orig/a8a3715a22b36b6d.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">_IMG_1392.jpg</div><div class="card-meta"></div></div></div>
+</div>
+<h3 id="sec-6">Small of the Back <span class="cnt">(54)</span></h3>
+<div class="grid">
+<div class="card" onclick="open_lb(this)"><img src="thumbs/7cf68ae3c7443a5d.jpg" data-orig="orig/7cf68ae3c7443a5d.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1336.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/cbf2a72e83da36ab.jpg" data-orig="orig/cbf2a72e83da36ab.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1337.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/03dff7cdcc4dd1a1.jpg" data-orig="orig/03dff7cdcc4dd1a1.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1338.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/a3e52d1754c55652.jpg" data-orig="orig/a3e52d1754c55652.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1339.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/b52ad8b7983c574d.jpg" data-orig="orig/b52ad8b7983c574d.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1340.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/02e0b548007b2fa4.jpg" data-orig="orig/02e0b548007b2fa4.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1341.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/304fad9974457db4.jpg" data-orig="orig/304fad9974457db4.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1342.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/66859392167b3b77.jpg" data-orig="orig/66859392167b3b77.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1343.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/3b57e5ba8f4038b7.jpg" data-orig="orig/3b57e5ba8f4038b7.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1344.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/7a3109f06e90f262.jpg" data-orig="orig/7a3109f06e90f262.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1345.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/c0e771cb3669650d.jpg" data-orig="orig/c0e771cb3669650d.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1346.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/89aa05ad3438feaf.jpg" data-orig="orig/89aa05ad3438feaf.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1347.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/3ed601bd2b5b7740.jpg" data-orig="orig/3ed601bd2b5b7740.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1348.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/382520a4adc2ee79.jpg" data-orig="orig/382520a4adc2ee79.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1349.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/d72fe0fcd46e95cd.jpg" data-orig="orig/d72fe0fcd46e95cd.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1350.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/c7ab209b0760ba68.jpg" data-orig="orig/c7ab209b0760ba68.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1351.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/00e16428b976ba35.jpg" data-orig="orig/00e16428b976ba35.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1352.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/6975c20319773b86.jpg" data-orig="orig/6975c20319773b86.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1353.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/ebe8971e1e03b66f.jpg" data-orig="orig/ebe8971e1e03b66f.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1356.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/94109a7b5104d1ed.jpg" data-orig="orig/94109a7b5104d1ed.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1357.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/b8c6ec2401923436.jpg" data-orig="orig/b8c6ec2401923436.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1358.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/7c6e9ed98a458d95.jpg" data-orig="orig/7c6e9ed98a458d95.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1359.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/86a98a7890ed652e.jpg" data-orig="orig/86a98a7890ed652e.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1361.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/4f311190c2a1922b.jpg" data-orig="orig/4f311190c2a1922b.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PXL_20240614_185527348.PORTRAIT.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/bfaf1d7506326352.jpg" data-orig="orig/bfaf1d7506326352.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PXL_20240614_185632934.PORTRAIT.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/c2644c6099199e57.jpg" data-orig="orig/c2644c6099199e57.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PXL_20240614_185640899.PORTRAIT.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/4839fe9e3bcb49eb.jpg" data-orig="orig/4839fe9e3bcb49eb.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PXL_20240614_190035009.PORTRAIT.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/9de8f9493210ae16.jpg" data-orig="orig/9de8f9493210ae16.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PXL_20240614_191325216.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/499e0bb861b15d1b.jpg" data-orig="orig/499e0bb861b15d1b.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PXL_20240614_131257514.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/3720168e2baf164f.jpg" data-orig="orig/3720168e2baf164f.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PXL_20240614_185527348.PORTRAIT.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/a723edf2beea73dd.jpg" data-orig="orig/a723edf2beea73dd.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PXL_20240614_185536480.PORTRAIT.ORIGINAL.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/7f120901de853451.jpg" data-orig="orig/7f120901de853451.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PXL_20240614_185620679.PORTRAIT.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/aebd1a61799853ba.jpg" data-orig="orig/aebd1a61799853ba.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PXL_20240614_185632934.PORTRAIT.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/7b0c03af2ffa6a04.jpg" data-orig="orig/7b0c03af2ffa6a04.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PXL_20240614_185640899.PORTRAIT.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/eb1f29e57154f9f8.jpg" data-orig="orig/eb1f29e57154f9f8.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PXL_20240614_185822449.PORTRAIT.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/86751200c90ad8c2.jpg" data-orig="orig/86751200c90ad8c2.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PXL_20240614_185836579.PORTRAIT.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/7db39830f894c174.jpg" data-orig="orig/7db39830f894c174.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PXL_20240614_185846668.PORTRAIT.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/4d467581e0680d68.jpg" data-orig="orig/4d467581e0680d68.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PXL_20240614_185857132.PORTRAIT.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/ab1a93427a4f85e8.jpg" data-orig="orig/ab1a93427a4f85e8.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PXL_20240614_185921973.PORTRAIT.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/d41f214c81f45410.jpg" data-orig="orig/d41f214c81f45410.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PXL_20240614_185939750.PORTRAIT.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/10ad094cbcc0f351.jpg" data-orig="orig/10ad094cbcc0f351.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PXL_20240614_190035009.PORTRAIT.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/0b6a6d92652430ed.jpg" data-orig="orig/0b6a6d92652430ed.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PXL_20240614_190044035.PORTRAIT.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/69e2c996a0672ef5.jpg" data-orig="orig/69e2c996a0672ef5.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PXL_20240614_190053540.PORTRAIT.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/f1cfc0c30ac4c9fa.jpg" data-orig="orig/f1cfc0c30ac4c9fa.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PXL_20240614_191143124.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/568583fa31c25f43.jpg" data-orig="orig/568583fa31c25f43.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PXL_20240614_191156766.PORTRAIT.ORIGINAL.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/4e41c539f72b823e.jpg" data-orig="orig/4e41c539f72b823e.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PXL_20240614_191212783.PORTRAIT.ORIGINAL.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/07927ce57ed8ca4c.jpg" data-orig="orig/07927ce57ed8ca4c.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PXL_20240614_191312574.PORTRAIT.ORIGINAL.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/815b693952e19afe.jpg" data-orig="orig/815b693952e19afe.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PXL_20240614_191414027.PORTRAIT.ORIGINAL.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/5106b7f45ec17b9b.jpg" data-orig="orig/5106b7f45ec17b9b.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">_IMG_1337.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/8bcabd540f7375da.jpg" data-orig="orig/8bcabd540f7375da.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">_IMG_1339.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/9ff5268c82f3f7e4.jpg" data-orig="orig/9ff5268c82f3f7e4.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">_IMG_1339Blue.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/54bc07f6bd585c03.jpg" data-orig="orig/54bc07f6bd585c03.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">_IMG_1344.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/dbf3fc4660567e0d.jpg" data-orig="orig/dbf3fc4660567e0d.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">_IMG_1349.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/5169ba213edc9614.jpg" data-orig="orig/5169ba213edc9614.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">__IMG_1361.jpg</div><div class="card-meta"></div></div></div>
+</div>
+<h3 id="sec-7">Pear <span class="cnt">(19)</span></h3>
+<div class="grid">
+<div class="card" onclick="open_lb(this)"><img src="thumbs/2dfd78059fd2cb41.jpg" data-orig="orig/2dfd78059fd2cb41.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1603.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/bb548e084f69399e.jpg" data-orig="orig/bb548e084f69399e.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1604.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/6d008e5cfe72f440.jpg" data-orig="orig/6d008e5cfe72f440.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1605.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/8dba6326705110ab.jpg" data-orig="orig/8dba6326705110ab.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1606.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/e3b0574e9c798c8d.jpg" data-orig="orig/e3b0574e9c798c8d.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1672.JPG</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/852d1e4ad26fa587.jpg" data-orig="orig/852d1e4ad26fa587.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1675.JPG</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/b946c03794e3f38b.jpg" data-orig="orig/b946c03794e3f38b.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1676.JPG</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/e538a2f0e5167d33.jpg" data-orig="orig/e538a2f0e5167d33.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1729.JPG</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/62fa28b7e4e214d9.jpg" data-orig="orig/62fa28b7e4e214d9.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1730.JPG</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/e66f17f2fe2e4124.jpg" data-orig="orig/e66f17f2fe2e4124.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1731.JPG</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/ce5c71a42ade9c27.jpg" data-orig="orig/ce5c71a42ade9c27.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PaschePear.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/6286d02a7b860eb2.jpg" data-orig="orig/6286d02a7b860eb2.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PearGrid1Front.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/86fd7ad02b493929.jpg" data-orig="orig/86fd7ad02b493929.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PearGrid2Left.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/311b3249ad30d24b.jpg" data-orig="orig/311b3249ad30d24b.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PearGrid3Back.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/8d1295c5f7a3471e.jpg" data-orig="orig/8d1295c5f7a3471e.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">PearGrid4Right.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/44813321023904a5.jpg" data-orig="orig/44813321023904a5.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">Pear_Back.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/9def02815ec126ac.jpg" data-orig="orig/9def02815ec126ac.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">Pear_Front.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/86cb5d0bede46fa1.jpg" data-orig="orig/86cb5d0bede46fa1.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">Pear_Left.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/9c6ea0e98b0b2c6f.jpg" data-orig="orig/9c6ea0e98b0b2c6f.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">Pear_right.jpg</div><div class="card-meta"></div></div></div>
+</div>
+<h3 id="sec-8">Pear On The Mend (process videos/stills) <span class="cnt">(8)</span></h3>
+<div class="grid">
+<div class="card" onclick="open_lb(this)"><img src="thumbs/d384e6cc87abd1cf.jpg" data-orig="orig/d384e6cc87abd1cf.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1683.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/ef18f061c2a1bbe8.jpg" data-orig="orig/ef18f061c2a1bbe8.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1688.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/13fd1a6bc8b29a6a.jpg" data-orig="orig/13fd1a6bc8b29a6a.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1689.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/3bbcf5f8ea283256.jpg" data-orig="orig/3bbcf5f8ea283256.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1721.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/2525bc9e182c38e1.jpg" data-orig="orig/2525bc9e182c38e1.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1722.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/a46a8d202202e458.jpg" data-orig="orig/a46a8d202202e458.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1725.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/76d3bb3b932845d1.jpg" data-orig="orig/76d3bb3b932845d1.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1727.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/d036770af3bfaeeb.jpg" data-orig="orig/d036770af3bfaeeb.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1730.jpg</div><div class="card-meta"></div></div></div>
+</div>
+<h3 id="sec-9">Slate Bird <span class="cnt">(7)</span></h3>
+<div class="grid">
+<div class="card" onclick="open_lb(this)"><img src="thumbs/8b58d6c168d61c08.jpg" data-orig="orig/8b58d6c168d61c08.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1402.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/03e34b5b4fa29915.jpg" data-orig="orig/03e34b5b4fa29915.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1403.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/8c352265ebaea5d7.jpg" data-orig="orig/8c352265ebaea5d7.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1404.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/7e9e958d530feb33.jpg" data-orig="orig/7e9e958d530feb33.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1405.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/f111e9e92f9bc7cd.jpg" data-orig="orig/f111e9e92f9bc7cd.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1406.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/f879cbdd0cd41b08.jpg" data-orig="orig/f879cbdd0cd41b08.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1407.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/1d5eb1e1363d44d7.jpg" data-orig="orig/1d5eb1e1363d44d7.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1408.jpg</div><div class="card-meta"></div></div></div>
+</div>
+<h3 id="sec-10">ZoeSlate <span class="cnt">(11)</span></h3>
+<div class="grid">
+<div class="card" onclick="open_lb(this)"><img src="thumbs/11e9266ddb2510ac.jpg" data-orig="orig/11e9266ddb2510ac.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">zoe19.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/e59cebff8655611b.jpg" data-orig="orig/e59cebff8655611b.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">zoe2.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/01ae7a4c7a2e0261.png" data-orig="orig/01ae7a4c7a2e0261.png" loading="lazy" alt=""><div class="card-info"><div class="card-name">zoe2Grid1.png</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/319ccb1e88a096a7.png" data-orig="orig/319ccb1e88a096a7.png" loading="lazy" alt=""><div class="card-info"><div class="card-name">zoe2Grid2.png</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/0bad22f7c55ebeb8.png" data-orig="orig/0bad22f7c55ebeb8.png" loading="lazy" alt=""><div class="card-info"><div class="card-name">zoe2Grid3.png</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/d1074cc5d69c5ca6.png" data-orig="orig/d1074cc5d69c5ca6.png" loading="lazy" alt=""><div class="card-info"><div class="card-name">zoe3.png</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/47b7a3eeb09e4aaf.png" data-orig="orig/47b7a3eeb09e4aaf.png" loading="lazy" alt=""><div class="card-info"><div class="card-name">zoe4.png</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/98d61d36dcc7b1f4.png" data-orig="orig/98d61d36dcc7b1f4.png" loading="lazy" alt=""><div class="card-info"><div class="card-name">zoe5.png</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/c74ada82795d590b.png" data-orig="orig/c74ada82795d590b.png" loading="lazy" alt=""><div class="card-info"><div class="card-name">zoe6.png</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/dc34d78a8220b4e6.png" data-orig="orig/dc34d78a8220b4e6.png" loading="lazy" alt=""><div class="card-info"><div class="card-name">zoe7.png</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/431be61d0534e44b.png" data-orig="orig/431be61d0534e44b.png" loading="lazy" alt=""><div class="card-info"><div class="card-name">zoe8.png</div><div class="card-meta"></div></div></div>
+</div>
+<h3 id="sec-11">Owl <span class="cnt">(15)</span></h3>
+<div class="grid">
+<div class="card" onclick="open_lb(this)"><img src="thumbs/2190a45a33f224d9.jpg" data-orig="orig/2190a45a33f224d9.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1410.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/79d869f0a57a5eb2.jpg" data-orig="orig/79d869f0a57a5eb2.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1411.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/c45e224ce579bb5f.jpg" data-orig="orig/c45e224ce579bb5f.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1412.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/1f6afab47bdee495.jpg" data-orig="orig/1f6afab47bdee495.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1413.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/99056568fc41fcbe.jpg" data-orig="orig/99056568fc41fcbe.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1414.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/b1022da5c6096e8e.jpg" data-orig="orig/b1022da5c6096e8e.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1415.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/57fc0983bf068b2c.jpg" data-orig="orig/57fc0983bf068b2c.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1416.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/b2582cb7008e50cf.jpg" data-orig="orig/b2582cb7008e50cf.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1417.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/3a05abb0334e6b21.jpg" data-orig="orig/3a05abb0334e6b21.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1418.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/64ee0f545bdecd3a.jpg" data-orig="orig/64ee0f545bdecd3a.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1419.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/c6f32b632fab991d.jpg" data-orig="orig/c6f32b632fab991d.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1420.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/9379032201ecbdc0.jpg" data-orig="orig/9379032201ecbdc0.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">_IMG_1410.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/49923f948280e0e9.jpg" data-orig="orig/49923f948280e0e9.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">_IMG_1411.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/1fd368664196b10a.jpg" data-orig="orig/1fd368664196b10a.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">_IMG_1413.jpg</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/f41b58ff1bc12eb1.jpg" data-orig="orig/f41b58ff1bc12eb1.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">_IMG_1414.jpg</div><div class="card-meta"></div></div></div>
+</div>
+<h3 id="sec-12">Portfolio Images <span class="cnt">(11)</span></h3>
+<div class="grid">
+<div class="card" onclick="open_lb(this)"><img src="thumbs/14a13beee92afbb2.jpg" data-orig="orig/14a13beee92afbb2.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1339.JPG</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/9087ab3a5331b77b.jpg" data-orig="orig/9087ab3a5331b77b.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1340.JPG</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/be3d137998ee4c92.jpg" data-orig="orig/be3d137998ee4c92.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1342.JPG</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/d7b8bdfbd742fd88.jpg" data-orig="orig/d7b8bdfbd742fd88.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1347 (1).JPG</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/484f240787ed8c9d.jpg" data-orig="orig/484f240787ed8c9d.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1347.JPG</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/a86cff4d152d7f70.jpg" data-orig="orig/a86cff4d152d7f70.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1348.JPG</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/abf23dce87cfacbd.jpg" data-orig="orig/abf23dce87cfacbd.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1357.JPG</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/dbe644d91bc6c3d2.jpg" data-orig="orig/dbe644d91bc6c3d2.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1359.JPG</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/81ecf2f467372ccf.jpg" data-orig="orig/81ecf2f467372ccf.jpg" loading="lazy" alt=""><div class="card-info"><div class="card-name">IMG_1361.JPG</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/176dd774879cabfc.png" data-orig="orig/176dd774879cabfc.png" loading="lazy" alt=""><div class="card-info"><div class="card-name">captures_chrome-capture-2023-7-22.png</div><div class="card-meta"></div></div></div>
+<div class="card" onclick="open_lb(this)"><img src="thumbs/06dd01a81720fb2d.png" data-orig="orig/06dd01a81720fb2d.png" loading="lazy" alt=""><div class="card-info"><div class="card-name">captures_chrome-capture-2023-8-26.png</div><div class="card-meta"></div></div></div>
+</div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /layout -->
+<div id="lightbox" onclick="close_lb()">
+  <span id="lightbox-close" onclick="close_lb()">&times;</span>
+  <img id="lightbox-img" src="" alt="">
+  <div id="lightbox-caption"></div>
+</div>
+<script>
+function open_lb(card){
+  var img=card.querySelector('img'),
+      name=card.querySelector('.card-name').textContent,
+      meta=card.querySelector('.card-meta').textContent;
+  document.getElementById('lightbox-img').src=img.dataset.orig||img.src;
+  document.getElementById('lightbox-caption').textContent=name+(meta?' \u2014 '+meta:'');
+  document.getElementById('lightbox').classList.add('open');
+}
+function close_lb(){document.getElementById('lightbox').classList.remove('open');}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close_lb();});
+function sbTab(){}
+function sbGrp(el){el.classList.toggle('col');var b=el.nextElementSibling;if(b)b.classList.toggle('hidden');}
+function goTo(secId){var el=document.getElementById(secId);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+var _spy=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;var id=e.target.id;
+  document.querySelectorAll('.sb-lnk').forEach(function(l){
+    var on=l.getAttribute('onclick')||'';
+    if(on.indexOf("'"+id+"'")!==-1){
+      document.querySelectorAll('.sb-lnk').forEach(function(x){x.classList.remove('active');});
+      l.classList.add('active');l.scrollIntoView({block:'nearest'});
+    }});
+});},{rootMargin:'-10px 0px -75% 0px',threshold:0});
+document.querySelectorAll('h2[id],h3[id]').forEach(function(h){_spy.observe(h);});
+</script>
+</body></html>
